@@ -1,0 +1,17 @@
+# Environment & Secrets (semua .env diblokir, kecuali contoh template)
+.env
+.env.*
+!.env.example
+
+# Python / AI Service
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.pkl
+*.joblib
+*.onnx
+
+# OS & Editor
+.DS_Store
+Thumbs.db
