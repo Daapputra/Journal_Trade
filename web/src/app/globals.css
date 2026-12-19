@@ -8,7 +8,7 @@
   --border-subtle: rgba(255, 255, 255, 0.08);
 
   /* Warna semantik: Profit/Buy, Loss/Sell, BE/HOLD, dan Aksen AI */
-  --profi: #34d399;
+  --profit: #34d399;
   --profit-soft: rgba(52, 211, 153, 0.12);
   --loss: #fb7185;
   --loss-soft: rgba(251, 113, 133, 0.12);
@@ -28,10 +28,10 @@
   --color-loss: var(--loss);
   --color-loss-soft: var(--loss-soft);
   --color-neutral: var(--neutral);
-  --color-neutral-soft: var(neutral-soft);
-  --color-accent: var(accent);
-  --color-sans: var(sans);
-  --color-mono: var(mono); 
+  --color-neutral-soft: var(--neutral-soft);
+  --color-accent: var(--accent);
+  --font-sans: var(--sans);
+  --font-mono: var(--mono); 
 }
 
 body {
@@ -43,6 +43,6 @@ body {
 .glass-card {
   background: var(--surface);
   backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: bllur(12px);
-  border: 1px solid var(--border-subtle)
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border-subtle);
 }
