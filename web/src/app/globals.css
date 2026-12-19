@@ -30,8 +30,8 @@
   --color-neutral: var(--neutral);
   --color-neutral-soft: var(--neutral-soft);
   --color-accent: var(--accent);
-  --font-sans: var(--sans);
-  --font-mono: var(--mono); 
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono); 
 }
 
 body {
