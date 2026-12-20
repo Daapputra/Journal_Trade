@@ -13,7 +13,7 @@ const globalForDb = globalThis as unknown as {
 
 const conn = globalForDb.conn ??
 postgres(connectionString, { prepare: false });
-if (process.env.NODE_ENV != "production") {
+if (process.env.NODE_ENV !== "production") {
     globalForDb.conn = conn;
 }
 
