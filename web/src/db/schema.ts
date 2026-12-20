@@ -45,7 +45,7 @@ export const aiPredictions = pgTable("ai_predictions", {
         .references(() => modelVersions.id, { onDelete: "cascade"})
         .notNull(),
     symbol: text("symbol").default("XAUUSD").notNull(),
-    timeFrame: text("timeframe").default("H1").notNull(),
+    timeframe: text("timeframe").default("H1").notNull(),
     candleTime: timestamp("candle_time", { withTimezone: true}).notNull(),
     predictedClass: text("predicted_class").$type<"BUY" | "HOLD" | "SELL">().notNull(),
     probabilities: jsonb("probabilities").$type<PredictionProbabilities>().notNull(),
