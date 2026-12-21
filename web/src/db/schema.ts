@@ -1,14 +1,17 @@
+import { sql } from "drizzle-orm";
 import {
     boolean,
     index,
     jsonb, 
     numeric, 
     pgEnum,
+    pgPolicy,
     pgTable, 
     text, 
     timestamp, 
     uuid,
-}from "drizzle-orm/pg-core";
+} from "drizzle-orm/pg-core";
+import { authenticatedRole, authUid } from "drizzle-orm/supabase";
 
 // Bentuk data JSON untuk metrik evaluasi model ML XAUUSD
 export interface ModelMetrics {
@@ -36,7 +39,16 @@ export const profiles = pgTable("profiles", {
     customTags: jsonb("custom_tags").$type<string[]>().default([]).notNull(),
     createdAt: timestamp("created_at", { withTimezone: true}).defaultNow().notNull(),
     updatedAt: timestamp("updated_at", { withTimezone: true}).defaultNow().notNull(),
-});
+},
+(t) => [
+    pgPolicy("profiles_isolation_policy", {
+        for: "all",
+        to: authenticatedRole,
+        using: sql`${t.userId} = ${authUid}`,
+        withCheck: sql`${t.userId} = ${authUid}`,
+    }),
+]
+).enableRLS();
 
 // Tabel Versi Model Machine Learning 
 export const modelVersions = pgTable("model_versions", {
@@ -45,7 +57,15 @@ export const modelVersions = pgTable("model_versions", {
     featuresVersion: text("features_version").notNull(),
     metrics: jsonb("metrics").$type<ModelMetrics>().notNull(),
     createdAt: timestamp("created_at", { withTimezone: true}).defaultNow().notNull(),
-});
+},
+() => [
+    pgPolicy("model_versions_read_policy", {
+        for: "select",
+        to: authenticatedRole,
+        using: sql`true`,
+    }),
+  ]
+).enableRLS();
 
 // Tabel Riwayat Prediksi AI XAUUSD - Shadow Mode
 export const aiPredictions = pgTable("ai_predictions", {
@@ -59,7 +79,15 @@ export const aiPredictions = pgTable("ai_predictions", {
     predictedClass: text("predicted_class").$type<"BUY" | "HOLD" | "SELL">().notNull(),
     probabilities: jsonb("probabilities").$type<PredictionProbabilities>().notNull(),
     createdAt: timestamp("created_at", { withTimezone: true}).defaultNow().notNull(),
-});
+},
+() => [
+    pgPolicy("ai_predictions_read_only", {
+        for: "select",
+        to: authenticatedRole,
+        using: sql`true`,
+    }),
+  ]
+).enableRLS();
 
 // Daftar pilihan terkunci (Enum) untuk Jurnal Trading
 export const tradeDirectionEnum = pgEnum("trade_direction", ["BUY", "SELL"]);
@@ -118,5 +146,11 @@ export const trades = pgTable(
     (t) => [
         index("trades_user_id_idx").on(t.userId),
         index("trades_opened_at_idx").on(t.openedAt),
+        pgPolicy("trades_isolation_policy", {
+            for: "all",
+            to: authenticatedRole,
+            using: sql`${t.userId} = ${authUid}`,
+            withCheck: sql`${t.userId} = ${authUid}`,
+        }),
     ]
-);
+).enableRLS();
