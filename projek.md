@@ -57,7 +57,7 @@ Bangun dengan arsitektur modular supaya web jurnal tetap ringan sekarang, sement
 - **Mode wajib Shadow Mode / Forward-Test:** Tampilkan probabilitas tiap kelas, versi model, riwayat prediksi, serta perbandingan objektif antara sinyal model vs hasil trading manual saya di jurnal. Beri penanda jelas di UI bahwa prediksi adalah bahan riset/evaluasi dan bukan sinyal eksekusi otomatis.
 - Jika nanti menarik *candle* live via package Python `MetaTrader5`, ingatkan bahwa library tersebut berjalan di Windows sehingga worker penarik data MT5 dipisah dari web cloud.
 
-## Peta Tahapan Build (Ikuti Berurutan)
+## Tahapan Build (Ikuti Berurutan)
 - **Fase 0 — Arsitektur & Fondasi:** Sepakati stack final (pilihan ORM, library chart, strategi styling), setup project Next.js baru, konfigurasi Git, `.env.local`, dan design tokens (`#111111`, glassmorphism, `tabular-nums`, font).
 - **Fase 1 — Database & Auth:** Desain skema lengkap (`trades`, `model_versions`, `ai_predictions`, profil/setting akun), migrasi/setup di Supabase, dan alur login/register.
 - **Fase 2 — MVP Jurnal Trading:** Form tambah/edit/hapus trade lengkap dengan kalkulator otomatis `+/- R`, filter daftar trade, upload screenshot chart, dan halaman detail trade.
