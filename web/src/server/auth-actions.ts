@@ -33,7 +33,7 @@ export async function loginAction(
   const { data, error } = await supabase.auth.signInWithPassword(parsed.data);
 
   if (error || !data.user) {
-    return { error: error?.message ?? "Email atau kata sandi salah."};
+    return { error: "Email atau kata sandi salah."};
   }
 
   // Pastikan profil awal trader tersedia di tabel profiles
