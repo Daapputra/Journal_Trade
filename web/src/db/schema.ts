@@ -154,3 +154,4 @@ export const trades = pgTable(
         }),
     ]
 ).enableRLS();
+
