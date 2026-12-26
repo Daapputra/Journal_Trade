@@ -15,7 +15,7 @@ export function SidebarNav() {
     const pathname = usePathname();
 
     return (
-        <nav>
+        <nav className="flex gap-1 overflow-x-auto md:flex-col">
             {navItems.map((item) => {
                 const Icon = item.icon;
                 const isActive =
