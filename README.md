@@ -1,4 +1,4 @@
-# Aurix Trade Hub — Trading Journal & AI Analytics
+# Aurix Trade Hub - Trading Journal & AI Analytics
 
 Aplikasi web **Jurnal Trading Modern + AI Hub** untuk mencatat eksekusi trading berbasis **R-Multiple**, menganalisis konsistensi psikologi & setup teknikal/ICT, serta terintegrasi dengan ekosistem AI (**Aurix Chatbot RAG** dan **Model Prediksi ML XAUUSD H1**).
 
