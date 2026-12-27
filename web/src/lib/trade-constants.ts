@@ -7,12 +7,12 @@ export const DEFAULT_PAIRS = [
 ] as const;
 
 export const TRADE_DIRECTIONS = ["BUY", "SELL"] as const;
-export type TradeDIrection = (typeof TRADE_DIRECTIONS)[number];
+export type TradeDirection = (typeof TRADE_DIRECTIONS)[number];
 
 export const TRADING_SESSIONS = ["Asia", "London", "Newyork"] as const;
 export type TradingSession = (typeof TRADING_SESSIONS)[number];
 
-export const TRADE_OUTCOMES = ["WIN", "LOSE", "BREAKEVEN"] as const;
+export const TRADE_OUTCOMES = ["WIN", "LOSS", "BREAKEVEN"] as const;
 export type TradeOutcome = (typeof TRADE_OUTCOMES)[number];
 
 export const DEFAULT_SETUP_TAGS = [
