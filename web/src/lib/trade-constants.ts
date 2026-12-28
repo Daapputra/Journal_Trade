@@ -9,7 +9,7 @@ export const DEFAULT_PAIRS = [
 export const TRADE_DIRECTIONS = ["BUY", "SELL"] as const;
 export type TradeDirection = (typeof TRADE_DIRECTIONS)[number];
 
-export const TRADING_SESSIONS = ["Asia", "London", "New york"] as const;
+export const TRADING_SESSIONS = ["Asia", "London", "New York"] as const;
 export type TradingSession = (typeof TRADING_SESSIONS)[number];
 
 export const TRADE_OUTCOMES = ["WIN", "LOSS", "BREAKEVEN"] as const;
