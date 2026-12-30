@@ -16,3 +16,5 @@ import {
   type TradeDirection,
 } from "@/lib/trade-constants";
 import { calculateRMultiple, formatRMultiple } from "@/lib/trade-math";
+
+const initialState: TradeActionState = {};
