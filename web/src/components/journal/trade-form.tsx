@@ -18,3 +18,7 @@ import {
 import { calculateRMultiple, formatRMultiple } from "@/lib/trade-math";
 
 const initialState: TradeActionState = {};
+
+export function TradeForm() {
+  
+}
