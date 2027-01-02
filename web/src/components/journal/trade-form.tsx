@@ -20,5 +20,10 @@ import { calculateRMultiple, formatRMultiple } from "@/lib/trade-math";
 const initialState: TradeActionState = {};
 
 export function TradeForm() {
-  
+  // --- BLOK 1: State interaktif di browser ---
+  const [symbol, setSymbol] = useState("XAUUSD");
+  const [direction, setDirection] = useState<TradeDirection>("BUY");
+  const [entry, setEntry] = useState("");
+  const [sl, setSl] = useState("");
+  const [exit, setExit] = useState("");
 }
